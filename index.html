@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몰농도 계산기 · 용액 희석 계산기 · 공정 단위 환산 (Torr·Pa·SCCM·ppm) | 화공 계산기</title>
+<meta name="description" content="황산·염산·질산 등 시판 원액의 몰농도를 자동 계산해 “원액 몇 mL를 증류수로 몇 mL까지 정용”까지 바로 알려주는 용액 제조·희석 계산기. ppm·%·M·N 환산, C₁V₁=C₂V₂, 압력(Torr·Pa·bar·atm·psi)·진공, 유량(SCCM·SLM·LPM·CFM), 기체 ppm↔mg/m³, 온도·점도·에너지 단위를 한 화면에서 동시 환산합니다. 설치·회원가입 없이 무료.">
+<meta name="keywords" content="몰농도 계산기, 용액 희석 계산기, ppm 퍼센트 변환, ppm 계산, 노르말 농도 계산, 황산 몰농도, 염산 몰농도, 원액 희석 계산, Torr Pa 환산, 진공 단위 변환, SCCM 변환, SLM LPM, CFM 변환, ppm mg/m3 변환, 화학공학 단위변환, 단위환산 계산기, 화학분석기사 계산문제, 반도체 공정 단위, 무료 계산기">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="화공 계산기 · Chem Tech Note">
+<link rel="canonical" href="https://mkkplus1-star.github.io/chem-unit-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="화공 계산기 (CHEM UNIT CALC)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="몰농도·용액 희석 계산기 + 공정 단위 환산 (Torr·Pa·SCCM·ppm)">
+<meta property="og:description" content="98% 황산으로 1M 1L 만들기 — 원액 54.4 mL를 증류수로 1,000 mL까지. 원액 몰농도 자동 계산, ppm·%·M 환산, 압력·진공·유량·기체농도 단위 동시 환산. 무료.">
+<meta property="og:url" content="https://mkkplus1-star.github.io/chem-unit-calc/">
+<meta property="og:image" content="https://mkkplus1-star.github.io/chem-unit-calc/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="몰농도·용액 희석 계산기와 공정 단위 환산 — Torr·Pa·SCCM·ppm 무료 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="몰농도·용액 희석 계산기 + 공정 단위 환산 (무료)">
+<meta name="twitter:description" content="시판 원액 프리셋으로 원액 몰농도 자동 산출, “원액 X mL를 Y mL까지 정용” 즉시 출력. 압력·진공·유량·ppm 환산까지 한 화면에서.">
+<meta name="twitter:image" content="https://mkkplus1-star.github.io/chem-unit-calc/og-image.png">
+<meta name="theme-color" content="#0b2233">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2233'/%3E%3Cpath d='M27 11h10v13l10 23a5.5 5.5 0 0 1-5 8H22a5.5 5.5 0 0 1-5-8l10-23V11z' fill='%2317b3a0'/%3E%3Cpath d='M23 41h18' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M30 17h4' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261129a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["WebApplication", "ScienceApplication"],
+  "name": "화학·공정 단위 환산 & 몰농도·ppm 희석 계산기",
+  "alternateName": "Chem Unit Calc",
+  "url": "https://mkkplus1-star.github.io/chem-unit-calc/",
+  "description": "시판 원액(황산·염산·질산·인산·아세트산·과산화수소·암모니아수 등)의 순도와 비중으로 몰농도를 자동 계산하고, 목표 농도·부피에 필요한 원액 부피를 “원액 X mL를 증류수로 Y mL까지 정용” 형태로 알려주는 용액 제조·희석 계산기입니다. C₁V₁=C₂V₂ 단순 희석, 고체 시약 칭량, ppm·ppb·%·M·N 단위 환산과 압력·진공(Torr·Pa·bar·atm·psi), 유량(SCCM·SLM·LPM·CFM), 기체 ppm↔mg/m³, 온도·점도·에너지 단위 동시 환산을 무료로 제공합니다.",
+  "inLanguage": "ko-KR",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "화학·공정 단위 환산 및 용액 농도 계산",
+  "operatingSystem": "웹 브라우저 (Windows, macOS, Android, iOS)",
+  "browserRequirements": "HTML5·JavaScript를 지원하는 최신 브라우저",
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock"
+  },
+  "image": "https://mkkplus1-star.github.io/chem-unit-calc/og-image.png",
+  "screenshot": "https://mkkplus1-star.github.io/chem-unit-calc/og-image.png",
+  "featureList": [
+    "시판 원액 13종 프리셋 — 순도·비중·분자량 자동 입력, 원액 몰농도(M·N) 산출",
+    "목표 M·mM·N·%·ppm·ppb 농도와 목표 부피로 필요한 원액 부피(mL) 계산",
+    "고체 시약 순도 보정 칭량 질량(g·mg) 계산",
+    "단순 희석 C₁V₁ = C₂V₂ (M·mM·%·ppm·ppb·g/L 자동 환산)",
+    "압력·진공 단위 동시 환산 — Pa·kPa·MPa·bar·mbar·atm·Torr·psi",
+    "가스 유량 환산 — SCCM·SLM·mL/min·LPM·m³/h·CFM",
+    "기체 농도 ppm ↔ mg/m³ (25℃·0℃, 1 atm 기준)",
+    "온도(℃·K·℉)·점도(cP·Pa·s)·에너지(J·cal·kWh) 환산",
+    "몰·질량·부피 환산",
+    "회원가입·설치 없는 무료 이용"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "화학·화공 연구원, 반도체·디스플레이 공정 엔지니어, 화학분석기사·위험물 자격 준비생, 대학 화학실험 수강생"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "98% 황산으로 1 M 용액 1 L를 만들려면 원액을 몇 mL 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "98% 황산(비중 1.84, 분자량 98.08)의 몰농도는 10 × 98 × 1.84 ÷ 98.08 = 18.38 M 입니다. 1 M 1 L에는 1 mol이 필요하므로 원액은 1 ÷ 18.38 = 0.0544 L, 즉 54.4 mL입니다. 54.4 mL를 취해 증류수로 1,000 mL까지 정용하면 됩니다. 진한 황산을 물에 넣을 때는 반드시 산을 물에 천천히 가하며 희석하고(물을 산에 넣으면 비등·비산 위험), 식힌 뒤 정용하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원액 몰농도(M)는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "M = (10 × 순도[%] × 비중[g/mL]) ÷ 분자량[g/mol] 입니다. 예를 들어 37% 염산(비중 1.18, 분자량 36.46)은 10 × 37 × 1.18 ÷ 36.46 = 11.98 M 입니다. 노르말농도 N는 M × 가수(당량수)이며, 황산은 2가이므로 18.38 M = 36.77 N 입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1 atm은 몇 Torr, 몇 kPa, 몇 psi인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1 atm = 760 Torr(= 760 mmHg) = 101.325 kPa = 101,325 Pa = 1.01325 bar = 14.696 psi 입니다. 진공 장비에서 흔히 쓰는 mbar 기준으로는 1 atm ≈ 1,013.25 mbar 입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1 SCCM은 몇 mL/min, 몇 LPM인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SCCM(standard cubic centimeter per minute)은 표준상태 기준 분당 1 mL의 기체 유량으로, 수치상 1 mL/min과 같습니다. 1 SLM = 1,000 SCCM, 1 LPM = 1,000 mL/min = 1,000 SCCM(표준상태 기준), 1 m³/h ≈ 16,667 SCCM, 1 CFM ≈ 28,317 mL/min 입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ppm을 mg/m³로 바꾸는 공식은?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기체의 경우 mg/m³ = ppm × 분자량 ÷ 몰부피 입니다. 0℃·1 atm에서 몰부피는 22.414 L/mol, 25℃·1 atm에서는 24.465 L/mol입니다. 예를 들어 25℃에서 암모니아(NH₃, 17.03 g/mol) 10 ppm은 10 × 17.03 ÷ 24.465 = 6.96 mg/m³ 입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ppm과 퍼센트는 어떻게 변환하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "용액에서 1% = 10,000 ppm 이고, 1 ppm = 1,000 ppb 입니다. 즉 5% = 50,000 ppm = 50,000,000 ppb, 100 ppm = 0.01% 입니다. 수용액에서는 1 ppm ≈ 1 mg/L(1 mg/kg)로 보고 계산하는 경우가 많습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="화공 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">⚗</span>
+      <span class="brand-text">
+        <b>화공 계산기</b>
+        <span>CHEM UNIT CALC · 용액·단위 환산</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="자매 사이트">
+      <a href="https://mkkplus1-star.github.io/chem-cert-cbt/" target="_blank" rel="noopener">통합 CBT</a>
+      <a href="https://mkkplus1-star.github.io/chem-editor/" target="_blank" rel="noopener">구조 편집기</a>
+      <a href="https://mkkplus1-star.github.io/hazmat-calc/" target="_blank" rel="noopener">위험물 계산기</a>
+      <a href="https://www.youtube.com/@chemtechnote" target="_blank" rel="noopener">유튜브</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">용액 제조 · 희석 · 압력·진공 · 유량 · 기체 농도</p>
+      <h1>몰농도 계산기 · 용액 희석 · 단위 환산</h1>
+      <p class="lede">시판 원액의 <b>순도·비중</b>만 고르면 원액 몰농도가 자동으로 나오고, <b>“원액 몇 mL를 증류수로 몇 mL까지 정용”</b>까지 바로 계산합니다. 압력·진공·유량·기체 농도 단위도 한 화면에서 동시에 환산됩니다.</p>
+      <div class="quick" id="heroChips" aria-label="황산 프리셋 바로가기">
+        <span class="lbl">바로 계산</span>
+      </div>
+      <ul class="hero-facts">
+        <li><b>98% 황산 → 1 M 1 L</b> = 원액 <b>54.4 mL</b></li>
+        <li><b>1 atm</b> = 760 Torr = 101.325 kPa = 14.696 psi</li>
+        <li><b>1%</b> = 10,000 ppm</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <!-- ① 용액 제조 -->
+    <section class="card" id="prepCard" aria-labelledby="prepTitle">
+      <div class="card-head">
+        <h2 id="prepTitle"><span class="num">1</span> 용액 제조 계산기</h2>
+        <div class="seg" id="modeSeg" role="tablist" aria-label="시약 상태">
+          <button type="button" role="tab" class="on" data-mode="liquid" aria-selected="true">액체 원액</button>
+          <button type="button" role="tab" data-mode="solid" aria-selected="false">고체 시약</button>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span class="presets-label">시판 원액</span>
+        <div class="chips" id="presetChips"></div>
+      </div>
+
+      <div class="stockbox" id="stockBox">
+        <div class="stockbox-main">
+          <span class="stockbox-label">원액 농도</span>
+          <b id="stockM">—</b><span class="stockM-unit">M</span>
+          <span class="stockbox-sub" id="stockSub">시약을 고르면 자동 계산됩니다</span>
+        </div>
+        <div class="stockbox-chips" id="stockChips"></div>
+      </div>
+
+      <div class="fieldset">
+        <h3 class="sub">시약 정보</h3>
+        <div class="grid-2 grid-4">
+          <label class="field"><span class="f-label">분자량 <em>g/mol</em></span>
+            <input id="mw" type="text" inputmode="decimal" value="98.08" autocomplete="off"></label>
+          <label class="field"><span class="f-label">순도 <em>%</em></span>
+            <div class="inline"><input id="purity" type="text" inputmode="decimal" value="98" autocomplete="off">
+              <span class="unit-fix">%</span></div></label>
+          <label class="field liquid-only"><span class="f-label">비중(밀도) <em>g/mL</em></span>
+            <div class="inline"><input id="density" type="text" inputmode="decimal" value="1.84" autocomplete="off">
+              <span class="unit-fix">g/mL</span></div></label>
+          <label class="field"><span class="f-label">가수(당량수) <em>eq/mol</em></span>
+            <div class="inline"><input id="eqn" type="text" inputmode="decimal" value="2" autocomplete="off">
+              <span class="unit-fix">eq/mol</span></div></label>
+        </div>
+        <p class="hint" id="solidHint" hidden>고체 시약은 비중 대신 <b>순도 보정</b>만 사용합니다. 칭량값은 “순도 % 기준 실제 무게”입니다.</p>
+      </div>
+
+      <div class="fieldset">
+        <h3 class="sub">목표 용액</h3>
+        <div class="grid-2">
+          <div class="field"><span class="f-label">목표 농도</span>
+            <div class="inline">
+              <input id="c2" type="text" inputmode="decimal" value="1" autocomplete="off" aria-label="목표 농도">
+              <select id="c2unit" aria-label="목표 농도 단위">
+                <option value="M">M (mol/L)</option>
+                <option value="mM">mM</option>
+                <option value="N">N (eq/L)</option>
+                <option value="pct">% (w/w)</option>
+                <option value="ppm">ppm (mg/L)</option>
+                <option value="ppb">ppb</option>
+                <option value="gL">g/L</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><span class="f-label">목표 부피</span>
+            <div class="inline">
+              <input id="v2" type="text" inputmode="decimal" value="1000" autocomplete="off" aria-label="목표 부피">
+              <select id="v2unit" aria-label="목표 부피 단위">
+                <option value="mL">mL</option>
+                <option value="L">L</option>
+              </select>
+            </div>
+          </div>
+          <label class="field pct-only" id="d2Field" hidden><span class="f-label">목표 용액 밀도 <em>g/mL</em></span>
+            <div class="inline"><input id="d2" type="text" inputmode="decimal" value="1.00" autocomplete="off">
+              <span class="unit-fix">g/mL</span></div></label>
+        </div>
+        <p class="hint" id="pctHint" hidden>% (w/w) 계산에는 목표 용액의 밀도가 필요합니다. 묽은 수용액은 1.00 g/mL로 두면 충분합니다.</p>
+      </div>
+
+      <div class="result" id="prepResult" aria-live="polite"></div>
+
+      <div class="affiliate" aria-label="관련 도구·교재">
+        <span class="aff-label">추천</span>
+        <a href="https://link.coupang.com/a/i4Gy7v3Zmu" target="_blank" rel="noopener sponsored">카시오 공학용 계산기</a>
+        <span class="dot">·</span>
+        <a href="https://link.coupang.com/a/i4GrAWvPy0" target="_blank" rel="noopener sponsored">화학분석기사 수험서</a>
+        <span class="dot">·</span>
+        <a href="https://link.coupang.com/a/i4GsTXoYhg" target="_blank" rel="noopener sponsored">위험물기능장 수험서</a>
+        <p class="aff-note">이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
+    </section>
+
+    <!-- ② 단순 희석 -->
+    <section class="card" id="dilCard" aria-labelledby="dilTitle">
+      <div class="card-head">
+        <h2 id="dilTitle"><span class="num">2</span> 단순 희석 · C₁V₁ = C₂V₂</h2>
+        <span class="law-tag">농도 단위 자동 환산</span>
+      </div>
+      <p class="card-lede">이미 만들어진 용액을 더 묽게 할 때 씁니다. 농도 단위가 서로 달라도(<b>M·mM·N·%·ppm·ppb·g/L</b>) 같은 물질이면 자동으로 맞춰 계산합니다.</p>
+
+      <div class="grid-2">
+        <div class="field"><span class="f-label">원액 농도 C₁</span>
+          <div class="inline">
+            <input id="c1" type="text" inputmode="decimal" value="18.38" autocomplete="off" aria-label="원액 농도">
+            <select id="c1unit" aria-label="원액 농도 단위">
+              <option value="M">M</option><option value="mM">mM</option><option value="N">N</option>
+              <option value="pct">%</option><option value="ppm">ppm</option><option value="ppb">ppb</option><option value="gL">g/L</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><span class="f-label">희석 후 농도 C₂</span>
+          <div class="inline">
+            <input id="c2d" type="text" inputmode="decimal" value="1" autocomplete="off" aria-label="희석 후 농도">
+            <select id="c2dunit" aria-label="희석 후 농도 단위">
+              <option value="M">M</option><option value="mM">mM</option><option value="N">N</option>
+              <option value="pct">%</option><option value="ppm">ppm</option><option value="ppb">ppb</option><option value="gL">g/L</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><span class="f-label">만들 부피 V₂</span>
+          <div class="inline">
+            <input id="vd2" type="text" inputmode="decimal" value="1000" autocomplete="off" aria-label="만들 부피">
+            <select id="vd2unit" aria-label="만들 부피 단위"><option value="mL">mL</option><option value="L">L</option></select>
+          </div>
+        </div>
+        <label class="field"><span class="f-label">분자량 <em>g/mol</em> <small>(M·N 쓸 때만)</small></span>
+          <input id="mwDil" type="text" inputmode="decimal" value="98.08" autocomplete="off"></label>
+      </div>
+      <div class="result slim" id="dilResult" aria-live="polite"></div>
+    </section>
+
+    <!-- ③ 단위 환산 -->
+    <section class="units" aria-labelledby="unitTitle">
+      <div class="units-head">
+        <h2 id="unitTitle"><span class="num">3</span> 화학·공정 단위 환산</h2>
+        <p class="units-lede">한 칸에 값을 넣으면 같은 묶음의 모든 단위가 <b>실시간</b>으로 바뀝니다.</p>
+      </div>
+
+      <div class="unit-grid" id="unitGrid"></div>
+
+      <div class="card gas-card" id="gasCard">
+        <div class="card-head">
+          <h3 class="unit-title">기체 농도 · ppm ↔ mg/m³</h3>
+          <div class="seg small" id="gasStd" role="tablist" aria-label="기준 온도">
+            <button type="button" role="tab" class="on" data-std="25">25℃</button>
+            <button type="button" role="tab" data-std="0">0℃</button>
+          </div>
+        </div>
+        <div class="gas-row">
+          <label class="field"><span class="f-label">분자량 <em>g/mol</em></span>
+            <input id="gasMw" type="text" inputmode="decimal" value="44.01" autocomplete="off"></label>
+          <label class="field"><span class="f-label">ppm</span>
+            <input id="gasPpm" type="text" inputmode="decimal" value="100" autocomplete="off" aria-label="ppm"></label>
+          <label class="field"><span class="f-label">mg/m³</span>
+            <input id="gasMg" type="text" inputmode="decimal" autocomplete="off" aria-label="mg/m3"></label>
+        </div>
+        <p class="hint" id="gasHint">1 atm 기준 몰부피 24.465 L/mol (25℃) · mg/m³ = ppm × 분자량 ÷ 몰부피</p>
+      </div>
+    </section>
+
+    <section class="card notes" aria-labelledby="notesTitle">
+      <h2 id="notesTitle"><span class="num">4</span> 계산 기준과 주의사항</h2>
+      <ul class="plain">
+        <li><b>원액 몰농도</b> — M = (10 × 순도[%] × 비중[g/mL]) ÷ 분자량. 노르말농도는 N = M × 가수(당량수)입니다. 예: 98% 황산(1.84) = 18.38 M = 36.77 N.</li>
+        <li><b>“정용”의 의미</b> — 원액을 덜어 <b>부피 플라스크에 넣고 표선까지 용매를 채우는</b> 방식입니다. 원액에 용매를 더한 부피(가산 부피)와는 다르며, 혼합 시 부피 수축이 있어 계산된 용매량은 근사값입니다.</li>
+        <li><b>%의 기준</b> — 이 계산기의 %는 <b>w/w(질량 백분율)</b>입니다. 시약 병의 “35~37%”는 질량 기준이므로 그대로 넣으세요. %(w/v)를 쓰는 문헌이라면 g/L로 환산해 입력하는 편이 정확합니다.</li>
+        <li><b>ppm의 기준</b> — 용액의 ppm은 <b>mg/L(≈ mg/kg)</b>로 계산합니다. 기체 ppm은 별도 카드에서 분자량·온도 기준으로 mg/m³와 환산합니다.</li>
+        <li><b>안전</b> — 진한 황산·질산·염산은 반드시 <b>산을 물에</b> 천천히 가하며 희석하고, 발열이 끝나 식힌 뒤 정용하세요. 후드·보안경·내산 장갑을 착용하고, 황산 폐액은 물로 희석해 냉각한 뒤 중화 처리합니다.</li>
+        <li><b>참고용</b> — 측정·제조의 최종 판단은 사용 중인 시약의 CoA(성적서) 순도·비중과 실험 표준절차(SOP)를 기준으로 하세요.</li>
+      </ul>
+    </section>
+
+    <section class="card faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle"><span class="num">5</span> 자주 묻는 계산</h2>
+      <details>
+        <summary>98% 황산으로 1 M 1 L 만들기 — 원액은 몇 mL?</summary>
+        <div class="faq-body">
+          <p>98% 황산(비중 1.84, MW 98.08)의 몰농도는 <b>10 × 98 × 1.84 ÷ 98.08 = 18.38 M</b>. 1 M 1 L에 필요한 몰수는 1 mol이므로 <b>1 ÷ 18.38 = 0.0544 L = 54.4 mL</b>입니다.</p>
+          <p>→ <b>98% 황산 54.4 mL를 취해 증류수로 1,000 mL까지 정용.</b> 산을 물에 천천히 넣고 식힌 뒤 표선을 맞춥니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>37% 염산은 몇 M, 몇 N인가요?</summary>
+        <div class="faq-body">
+          <p>37% 염산(비중 1.18, MW 36.46): <b>10 × 37 × 1.18 ÷ 36.46 = 11.98 M</b>. 염산은 1가이므로 <b>11.98 N</b>입니다. 1 N 1 L를 만들려면 1 ÷ 11.98 = <b>83.5 mL</b>를 정용합니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>0.1 M 용액 500 mL를 0.01 M로 묽히려면?</summary>
+        <div class="faq-body">
+          <p>C₁V₁ = C₂V₂ → V₁ = (0.01 × 500) ÷ 0.1 = <b>50 mL</b>. 0.1 M 용액 50 mL를 취해 500 mL까지 정용합니다(10배 희석).</p>
+        </div>
+      </details>
+      <details>
+        <summary>진공도 10⁻³ Torr는 몇 Pa, 몇 mbar인가요?</summary>
+        <div class="faq-body">
+          <p>1 Torr = 133.322 Pa = 1.33322 mbar 이므로 <b>10⁻³ Torr ≈ 0.133 Pa ≈ 1.33 × 10⁻³ mbar</b>입니다. 위의 압력 카드에 0.001을 넣고 단위를 Torr로 두면 나머지 단위가 한 번에 나옵니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>200 SCCM은 몇 SLM, 몇 LPM인가요?</summary>
+        <div class="faq-body">
+          <p>1 SLM = 1,000 SCCM이므로 <b>200 SCCM = 0.2 SLM = 0.2 LPM</b>(표준상태 기준)입니다. 1 m³/h ≈ 16,667 SCCM이므로 200 SCCM ≈ <b>0.012 m³/h</b>입니다.</p>
+        </div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="https://blog.naver.com/chemtechnote" target="_blank" rel="noopener">케미테크 노트 블로그</a>
+      <a href="https://www.youtube.com/@chemtechnote" target="_blank" rel="noopener">유튜브 @chemtechnote</a>
+      <a href="https://mkkplus1-star.github.io/chem-cert-cbt/" target="_blank" rel="noopener">화공·안전 통합 CBT</a>
+      <a href="https://mkkplus1-star.github.io/chem-editor/" target="_blank" rel="noopener">화학구조 편집기</a>
+      <a href="https://mkkplus1-star.github.io/hazmat-calc/" target="_blank" rel="noopener">위험물 계산기</a>
+    </div>
+    <p>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 계산 결과는 참고용이며, 실제 제조·측정은 사용 시약의 성적서(CoA)와 실험 SOP를 기준으로 판단하세요.</p>
+    <p>입력한 값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. 개인정보를 수집하지 않습니다.</p>
+    <p class="copy">© 2026 CHEM UNIT CALC · 화공 계산기 — 무료 계산 도구</p>
+  </div>
+</footer>
+
+<script src="js/data.js?v=20261129a"></script>
+<script src="js/app.js?v=20261129a"></script>
+</body>
+</html>
