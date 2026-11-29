@@ -168,6 +168,7 @@ em{font-style:normal}
 .urow input{flex:1 1 auto;min-width:0;width:100%;font:inherit;font-size:13.5px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);background:#fbfdfe;border:1px solid #dfe8ed;border-radius:9px;padding:7px 10px;outline:0}
 .urow input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,158,140,.14);background:#fff}
 
+.unit-note{margin:9px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted-2);border-top:1px dashed var(--line);padding-top:7px}
 .gas-card{margin:0}
 .gas-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
 #gasHint{margin:10px 0 0}
@@ -203,6 +204,7 @@ em{font-style:normal}
 /* ── responsive ── */
 @media (min-width:901px){
   .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .unit-grid{grid-template-columns:1fr}

@@ -10,8 +10,8 @@
    - 원액 몰농도 `M = 10 × 순도% × 비중 ÷ MW`, 노르말 `N = M × 가수`
    - 목표 M·mM·N·%·ppm·ppb·g/L + 목표 부피 → **"원액 X mL를 취해 증류수로 Y mL까지 정용"**
    - 고체 시약: 순도 보정 칭량 질량(g·mg)
-2. **단순 희석 C₁V₁ = C₂V₂** — 농도 단위 자동 환산(M·mM·N·%·ppm·ppb·g/L)
-3. **단위 환산** — 압력/진공(Pa·kPa·MPa·bar·mbar·atm·Torr·psi), 가스 유량(SCCM·SLM·mL/min·LPM·m³/h·CFM), 온도(℃·K·℉), 점도(cP·Pa·s·P), 에너지(J·cal·kcal·Wh·kWh·BTU), 부피, 질량·몰, 기체 ppm ↔ mg/m³(0℃·25℃)
+2. **단순 희석 C₁V₁ = C₂V₂** — 농도 단위 자동 환산(M·mM·N·%·ppm·ppb·g/L), N 단위용 가수(당량수) 지원
+3. **단위 환산** — 용액 농도(%(w/v)·g/L·mg/L·μg/mL·ppm·ppb), 압력/진공(Pa·kPa·MPa·bar·mbar·atm·Torr·psi), 가스 유량(SCCM·SLM·mL/min·LPM·m³/h·CFM), 온도(℃·K·℉), 점도(cP·Pa·s·P), 에너지(J·cal·kcal·Wh·kWh·BTU), 부피, 질량·몰, 기체 ppm ↔ mg/m³(0℃·25℃)
 
 ## 구조
 

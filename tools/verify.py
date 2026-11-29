@@ -9,13 +9,12 @@ OUT = os.environ.get("SHOT_DIR", "/workspace/verification/chem-unit-calc")
 os.makedirs(OUT, exist_ok=True)
 PORT = 8765
 
-Handler = functools.partial(SimpleHTTPRequestHandler, directory=ROOT)
-class Quiet(Handler.func if False else SimpleHTTPRequestHandler):
-    pass
-
-srv = ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(SimpleHTTPRequestHandler, directory=ROOT))
-threading.Thread(target=srv.serve_forever, daemon=True).start()
-BASE = f"http://127.0.0.1:{PORT}/"
+LIVE = os.environ.get("BASE_URL", "").strip()
+srv = None
+if not LIVE:
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), functools.partial(SimpleHTTPRequestHandler, directory=ROOT))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+BASE = LIVE or f"http://127.0.0.1:{PORT}/"
 
 results = []
 def check(name, ok, detail=""):
@@ -29,12 +28,19 @@ def num(txt):
     s = re.sub(r"×10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda mm: "e" + str(int("".join({c:str(i) for i,c in enumerate("⁰¹²³⁴⁵⁶⁷⁸⁹")}[ch] for ch in mm.group(1)))), s)
     return float(s)
 
+def card_for(page, title):
+    cards = page.locator(".unit-card")
+    for i in range(cards.count()):
+        if cards.nth(i).locator(".unit-title").inner_text().strip() == title:
+            return cards.nth(i)
+    raise KeyError("card " + title)
+
 def unit_value(page, group_title, unit):
-    card = page.locator(".unit-card", has_text=group_title).first
-    return card.locator(f'.urow input').nth(unit_index(page, group_title, unit)).input_value()
+    card = card_for(page, group_title)
+    return card.locator('.urow input').nth(unit_index(page, group_title, unit)).input_value()
 
 def unit_index(page, group_title, unit):
-    card = page.locator(".unit-card", has_text=group_title).first
+    card = card_for(page, group_title)
     labels = card.locator(".u-unit").all_inner_texts()
     for i, t in enumerate(labels):
         if t.strip().split("\n")[0].strip() == unit:
@@ -92,6 +98,14 @@ def run(pw):
         dv = num(page.locator("#dilResult .dil-value").inner_text())
         check(f"{label}: 희석 1%→100ppm V1=10 mL", dv is not None and abs(dv - 10) < 0.01, dv)
 
+        # ── 희석 N 단위(가수 2): 0.1 N → 0.05 N 1 L = 500 mL ──
+        page.fill("#c1", "0.1"); page.select_option("#c1unit", "N")
+        page.fill("#c2d", "0.05"); page.select_option("#c2dunit", "N")
+        page.fill("#eqDil", "2"); page.fill("#mwDil", "98.08")
+        page.wait_for_timeout(120)
+        dvN = num(page.locator("#dilResult .dil-value").inner_text())
+        check(f"{label}: 0.1N→0.05N 1L 황산 V1=500 mL", dvN is not None and abs(dvN - 500) < 0.5, dvN)
+
         # ── 압력: 1 atm ──
         p_atm = unit_value(page, "압력 · 진공", "atm")
         check(f"{label}: 압력 기본 1 atm", abs(float(p_atm) - 1) < 1e-9, p_atm)
@@ -107,7 +121,7 @@ def run(pw):
         check(f"{label}: 1 atm = 101325 Pa", abs(pa - 101325) < 1e-3, pa)
 
         # 진공: 0.001 Torr 입력 → Pa
-        card = page.locator(".unit-card", has_text="압력 · 진공").first
+        card = card_for(page, "압력 · 진공")
         ti = unit_index(page, "압력 · 진공", "Torr")
         card.locator(".urow input").nth(ti).fill("0.001")
         page.wait_for_timeout(80)
@@ -129,13 +143,13 @@ def run(pw):
         check(f"{label}: 25℃ = 77 ℉", abs(f - 77) < 1e-6, f)
 
         # ── 점도 / 에너지 ──
-        pas = float(unit_value(page, "점도", "Pa·s"))
+        pas = float(unit_value(page, "점도 (동점도 제외)", "Pa·s"))
         check(f"{label}: 1 cP = 0.001 Pa·s", abs(pas - 0.001) < 1e-12, pas)
         j = float(unit_value(page, "에너지", "J"))
         check(f"{label}: 1 kcal = 4184 J", abs(j - 4184) < 1e-6, j)
 
         # ── 용액 농도: 5% = 50,000 ppm = 50 g/L ──
-        card_c = page.locator(".unit-card", has_text="용액 농도").first
+        card_c = card_for(page, "용액 농도")
         card_c.locator(".urow input").nth(0).fill("5")
         page.wait_for_timeout(80)
         ppmC = float(unit_value(page, "용액 농도", "ppm"))
@@ -163,6 +177,10 @@ def run(pw):
         page.wait_for_timeout(80)
         ppmBack = float(page.input_value("#gasPpm"))
         check(f"{label}: mg/m³ → ppm 역산", abs(ppmBack - 509.4) < 0.6, ppmBack)
+
+        # ── 단위 입력칸에 지수표기(e+)가 남지 않는지 ──
+        expo = page.evaluate("""() => Array.from(document.querySelectorAll(".urow input, #gasPpm, #gasMg")).filter(n => /e[+-]/i.test(n.value) && Math.abs(parseFloat(n.value)) >= 1e-5).map(n => n.getAttribute("aria-label") + "=" + n.value)""")
+        check(f"{label}: 단위 환산칸 지수표기 없음", len(expo) == 0, expo[:4])
 
         # ── 콘솔 / 네트워크 ──
         check(f"{label}: 콘솔 에러 0건", len(errors) == 0, errors[:3])
@@ -197,7 +215,7 @@ def run(pw):
 with sync_playwright() as pw:
     run(pw)
 
-srv.shutdown()
+if srv: srv.shutdown()
 fails = [r for r in results if not r["ok"]]
 print("\n== %d tests, %d failed ==" % (len(results), len(fails)))
 with open(os.path.join(OUT, "results.json"), "w") as fh:

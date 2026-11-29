@@ -27,8 +27,8 @@
     if (!isFinite(v)) return '';
     if (v === 0) return '0';
     const a = Math.abs(v);
-    if (a >= 1e9 || a < 1e-5) return trimZeros(v.toExponential(Math.max(2, sig - 2)));
-    return trimZeros(v.toPrecision(sig));
+    if (a >= 1e15 || a < 1e-6) return trimZeros(v.toExponential(Math.max(2, sig - 2)));
+    return trimZeros(String(Number(v.toPrecision(sig))));
   }
   function sup(n) {
     return String(n).split('').map((c) => SUP[c] || c).join('');
@@ -301,7 +301,7 @@
   /* ═════════ ② 단순 희석 ═════════ */
   const dEl = {
     c1: $('#c1'), c1u: $('#c1unit'), c2: $('#c2d'), c2u: $('#c2dunit'),
-    v2: $('#vd2'), v2u: $('#vd2unit'), mw: $('#mwDil'), out: $('#dilResult')
+    v2: $('#vd2'), v2u: $('#vd2unit'), mw: $('#mwDil'), eq: $('#eqDil'), out: $('#dilResult')
   };
 
   function toMgL(v, unit, mw, eq) {
@@ -320,6 +320,7 @@
   function updateDil() {
     const c1 = parseNum(dEl.c1.value), c2 = parseNum(dEl.c2.value), v2 = parseNum(dEl.v2.value);
     const mw = parseNum(dEl.mw.value);
+    const eq = parseNum(dEl.eq.value) || 1;
     const needMw = ['M', 'mM', 'N'].includes(dEl.c1u.value) || ['M', 'mM', 'N'].includes(dEl.c2u.value);
     const R = dEl.out;
     if (needMw && !(mw > 0)) {
@@ -330,8 +331,8 @@
       R.innerHTML = `<div class="res-line muted">C₁, C₂, V₂를 입력하면 필요한 원액 부피가 계산됩니다.</div>`;
       return;
     }
-    const a = toMgL(c1, dEl.c1u.value, mw, 1);
-    const b = toMgL(c2, dEl.c2u.value, mw, 1);
+    const a = toMgL(c1, dEl.c1u.value, mw, eq);
+    const b = toMgL(c2, dEl.c2u.value, mw, eq);
     if (!isFinite(a) || !isFinite(b)) {
       R.innerHTML = `<div class="res-line muted">단위 환산에 필요한 값을 확인하세요.</div>`;
       return;
@@ -357,7 +358,7 @@
          <div><span>농도 환산</span><b>${grp(a, 4)}</b><em>mg/L (= ppm)</em></div>
        </div>`;
   }
-  [dEl.c1, dEl.c2, dEl.v2, dEl.mw].forEach((n) => n.addEventListener('input', updateDil));
+  [dEl.c1, dEl.c2, dEl.v2, dEl.mw, dEl.eq].forEach((n) => n.addEventListener('input', updateDil));
   [dEl.c1u, dEl.c2u, dEl.v2u].forEach((n) => n.addEventListener('change', updateDil));
 
   /* ═════════ ③ 단위 환산 카드 ═════════ */
@@ -398,7 +399,8 @@
            <span class="u-unit">${esc(u.u)}${u.note ? `<em>${esc(u.note)}</em>` : ''}</span>
            <input type="text" inputmode="decimal" autocomplete="off" data-i="${i}" aria-label="${esc(g.title)} ${esc(u.u)}">
          </label>`).join('') +
-      `</div>`;
+      `</div>` +
+      (g.note ? `<p class="unit-note">${esc(g.note)}</p>` : '');
     unitGrid.appendChild(card);
 
     const mwIn = card.querySelector('.mw-in');

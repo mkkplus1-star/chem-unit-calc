@@ -28,7 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2233'/%3E%3Cpath d='M27 11h10v13l10 23a5.5 5.5 0 0 1-5 8H22a5.5 5.5 0 0 1-5-8l10-23V11z' fill='%2317b3a0'/%3E%3Cpath d='M23 41h18' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M30 17h4' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261129a">
+<link rel="stylesheet" href="css/style.css?v=20261129b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,6 +140,7 @@
       </span>
     </a>
     <nav class="topnav" aria-label="자매 사이트">
+      <a href="https://blog.naver.com/chemtechnote" target="_blank" rel="noopener">케미테크</a>
       <a href="https://mkkplus1-star.github.io/chem-cert-cbt/" target="_blank" rel="noopener">통합 CBT</a>
       <a href="https://mkkplus1-star.github.io/chem-editor/" target="_blank" rel="noopener">구조 편집기</a>
       <a href="https://mkkplus1-star.github.io/hazmat-calc/" target="_blank" rel="noopener">위험물 계산기</a>
@@ -263,7 +264,7 @@
       </div>
       <p class="card-lede">이미 만들어진 용액을 더 묽게 할 때 씁니다. 농도 단위가 서로 달라도(<b>M·mM·N·%·ppm·ppb·g/L</b>) 같은 물질이면 자동으로 맞춰 계산합니다.</p>
 
-      <div class="grid-2">
+      <div class="grid-2 grid-3">
         <div class="field"><span class="f-label">원액 농도 C₁</span>
           <div class="inline">
             <input id="c1" type="text" inputmode="decimal" value="18.38" autocomplete="off" aria-label="원액 농도">
@@ -290,6 +291,8 @@
         </div>
         <label class="field"><span class="f-label">분자량 <em>g/mol</em> <small>(M·N 쓸 때만)</small></span>
           <input id="mwDil" type="text" inputmode="decimal" value="98.08" autocomplete="off"></label>
+        <label class="field"><span class="f-label">가수(당량수) <em>eq/mol</em> <small>(N 쓸 때만)</small></span>
+          <input id="eqDil" type="text" inputmode="decimal" value="1" autocomplete="off"></label>
       </div>
       <div class="result slim" id="dilResult" aria-live="polite"></div>
     </section>
@@ -387,7 +390,7 @@
   </div>
 </footer>
 
-<script src="js/data.js?v=20261129a"></script>
-<script src="js/app.js?v=20261129a"></script>
+<script src="js/data.js?v=20261129b"></script>
+<script src="js/app.js?v=20261129b"></script>
 </body>
 </html>
